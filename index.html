@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1024">
+<title>Cloud Mini Browser</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  color: white;
+}
+
+#top {
+  background: #111;
+  padding: 4px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  font-size: 14px;
+}
+
+iframe {
+  width: 1024px;
+  height: 4000px;
+  border: none;
+  transform: scale(0.35);
+  transform-origin: top left;
+}
+
+#cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: red;
+  border-radius: 50%;
+  top: 100px;
+  left: 100px;
+  z-index: 9999;
+}
+</style>
+</head>
+
+<body>
+
+<div id="top">
+  <input id="url" value="https://aniwatch.to"
+    onkeydown="if(event.key==='Enter') view.src=this.value">
+</div>
+
+<div id="cursor"></div>
+
+<iframe id="view" src="https://aniwatch.to"></iframe>
+
+<script>
+let x = 100, y = 100;
+const step = 15;
+const cursor = document.getElementById("cursor");
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowUp") y -= step;
+  if (e.key === "ArrowDown") y += step;
+  if (e.key === "ArrowLeft") x -= step;
+  if (e.key === "ArrowRight") x += step;
+
+  cursor.style.left = x + "px";
+  cursor.style.top = y + "px";
+
+  if (e.key === "Enter") {
+    const el = document.elementFromPoint(x, y);
+    if (el) el.click();
+  }
+});
+</script>
+
+</body>
+</html>
